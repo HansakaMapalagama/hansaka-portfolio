@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundwise — Investment Projection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7M16 6h4v4"/></svg>
+        </div>
+        <div>
+          <h1>Fundwise</h1>
+          <p>UNIT TRUST PLANNER</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="clock-display" aria-label="Current date and time">
+          <span class="clock-date" id="current-date"></span>
+          <span class="clock-time" id="current-time"></span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <span id="theme-label">Light mode</span>
+        </button>
+        <span class="status-pill"><span></span> Private &amp; local</span>
+      </div>
+    </header>
+
+    <section class="print-report-header" aria-label="Investment report details">
+      <div>
+        <span>FUNDWISE / INVESTMENT REPORT</span>
+        <h2>Projection summary</h2>
+      </div>
+      <div class="print-report-meta">
+        <span id="print-generated-at"></span>
+        <span id="print-assumptions"></span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="controls-panel">
+        <div class="panel-heading">
+          <div class="section-number">01 <span>/ INPUTS</span></div>
+          <h2>Build your projection</h2>
+          <p>Start with a few simple assumptions.</p>
+        </div>
+
+        <div class="segmented-control" aria-label="Projection type">
+          <button class="segment active" type="button" data-mode="years">Annual</button>
+          <button class="segment" type="button" data-mode="day">Custom Days</button>
+        </div>
+
+        <form id="projection-form" novalidate>
+          <label class="field">
+            <span>Current Balance</span>
+            <div class="input-wrap currency-input">
+              <span class="currency">Rs</span>
+              <input id="starting-balance" name="startingBalance" type="number" min="0" step="1000" value="0" inputmode="decimal">
+            </div>
+          </label>
+
+          <label class="field" id="monthly-field">
+            <span>Monthly Contribution</span>
+            <div class="input-wrap currency-input">
+              <span class="currency">Rs</span>
+              <input id="monthly-contribution" name="monthlyContribution" type="number" min="0" step="100" value="0" inputmode="decimal">
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Expected annual return</span>
+            <div class="input-wrap suffix has-stepper">
+              <input id="annual-return" name="annualReturn" type="number" min="-99.999" step="0.1" value="0" inputmode="decimal">
+              <span class="number-steppers" aria-label="Adjust annual return">
+                <button class="number-step" type="button" data-step="up" aria-label="Increase annual return">▲</button>
+                <button class="number-step" type="button" data-step="down" aria-label="Decrease annual return">▼</button>
+              </span>
+              <span class="suffix-mark">%</span>
+            </div>
+          </label>
+
+          <div class="scenario-control" aria-label="Return scenario">
+            <button type="button" class="scenario-button" data-scenario="conservative">Conservative</button>
+            <button type="button" class="scenario-button active" data-scenario="balanced">Balanced</button>
+            <button type="button" class="scenario-button" data-scenario="aggressive">Aggressive</button>
+          </div>
+
+          <details class="advanced-settings">
+            <summary>Advanced assumptions</summary>
+            <div class="advanced-grid">
+              <label class="field compact-field">
+                <span>Inflation</span>
+                <div class="input-wrap suffix has-stepper">
+                  <input id="inflation-rate" type="number" min="0" step="0.1" value="0" inputmode="decimal">
+                  <span class="number-steppers" aria-label="Adjust inflation rate">
+                    <button class="number-step" type="button" data-step="up" aria-label="Increase inflation rate">▲</button>
+                    <button class="number-step" type="button" data-step="down" aria-label="Decrease inflation rate">▼</button>
+                  </span>
+                  <span class="suffix-mark">%</span>
+                </div>
+              </label>
+              <label class="field compact-field">
+                <span>Annual fee</span>
+                <div class="input-wrap suffix has-stepper">
+                  <input id="annual-fee" type="number" min="0" step="0.1" value="0" inputmode="decimal">
+                  <span class="number-steppers" aria-label="Adjust annual fee">
+                    <button class="number-step" type="button" data-step="up" aria-label="Increase annual fee">▲</button>
+                    <button class="number-step" type="button" data-step="down" aria-label="Decrease annual fee">▼</button>
+                  </span>
+                  <span class="suffix-mark">%</span>
+                </div>
+              </label>
+              <label class="field compact-field">
+                <span>Tax on growth</span>
+                <div class="input-wrap suffix has-stepper">
+                  <input id="tax-rate" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal">
+                  <span class="number-steppers" aria-label="Adjust tax rate">
+                    <button class="number-step" type="button" data-step="up" aria-label="Increase tax rate">▲</button>
+                    <button class="number-step" type="button" data-step="down" aria-label="Decrease tax rate">▼</button>
+                  </span>
+                  <span class="suffix-mark">%</span>
+                </div>
+              </label>
+              <label class="field compact-field">
+                <span>Target value</span>
+                <div class="input-wrap currency-input has-stepper">
+                  <span class="currency">Rs</span>
+                  <input id="target-value" type="number" min="0" step="1000" value="0" inputmode="decimal">
+                  <span class="number-steppers" aria-label="Adjust target value">
+                    <button class="number-step" type="button" data-step="up" aria-label="Increase target value">▲</button>
+                    <button class="number-step" type="button" data-step="down" aria-label="Decrease target value">▼</button>
+                  </span>
+                </div>
+              </label>
+              <label class="field compact-field currency-field">
+                <span>Currency</span>
+                <div class="input-wrap">
+                  <select id="currency-select" aria-label="Display currency" title="Changes display symbol only (no exchange rate conversion)">
+                    <option value="LKR">LKR / Rs</option>
+                    <option value="USD">USD / $</option>
+                    <option value="EUR">EUR / €</option>
+                    <option value="GBP">GBP / £</option>
+                  </select>
+                </div>
+              </label>
+            </div>
+          </details>
+
+          <label class="field" id="years-field">
+            <div class="range-label">
+              <span>Time Period</span>
+              <output id="years-output" for="years">1 year</output>
+            </div>
+            <input class="range" id="years" name="years" type="range" min="0" max="30" value="1">
+          </label>
+
+          <label class="field" id="days-field" style="display: none;">
+            <div class="range-label">
+              <span>Number of Days</span>
+              <output id="days-output" for="days">1 day</output>
+            </div>
+            <input class="range" id="days" name="days" type="range" min="1" max="365" value="1">
+          </label>
+
+          <p class="error" id="error-message" role="alert"></p>
+          <p class="action-status" id="action-status" role="status" aria-live="polite"></p>
+          <button class="calculate-button" type="submit">
+            Calculate Projection
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </aside>
+
+      <section class="results-panel" aria-live="polite">
+        <div class="result-heading">
+          <div>
+            <div class="section-number">02 <span>/ YOUR OUTLOOK</span></div>
+            <h2 id="result-title">Estimated balance after 1 year</h2>
+          </div>
+          <span class="estimate-badge"><i></i> ESTIMATE</span>
+        </div>
+
+        <div class="hero-result">
+          <div class="hero-result-copy">
+            <span>PROJECTED VALUE</span>
+            <strong id="projected-balance">Rs 0</strong>
+            <small>Based on your selected assumptions</small>
+          </div>
+          <div class="hero-decoration" aria-hidden="true">
+            <svg viewBox="0 0 120 64"><path d="M3 52 28 39l18 9 23-22 16 8 30-28"/><path d="M96 6h19v19"/></svg>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <article>
+            <div class="summary-icon invested">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5C17 5.57 14.76 4 12 4S7 5.57 7 7.5 9.24 11 12 11s5 1.57 5 3.5S14.76 18 12 18s-5-1.57-5-3.5"/></svg>
+            </div>
+            <div>
+              <span>Total Invested</span>
+              <strong id="total-invested">Rs 0</strong>
+            </div>
+          </article>
+          <article>
+            <div class="summary-icon growth">
+              <svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8M15 7h5v5"/></svg>
+            </div>
+            <div>
+              <span>Estimated Growth</span>
+              <strong id="estimated-growth">Rs 0</strong>
+            </div>
+          </article>
+        </div>
+
+        <div class="insight-grid">
+          <article>
+            <span>Inflation-adjusted value</span>
+            <strong id="real-value">Rs 0.000</strong>
+            <small id="real-value-note">At 0% inflation</small>
+          </article>
+          <article>
+            <span>Monthly needed for target</span>
+            <strong id="required-contribution">Rs 0.000</strong>
+            <small id="target-status">Set a target to compare</small>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="utility-button" id="save-plan">Save plan</button>
+          <button type="button" class="utility-button" id="load-plan">Load plan</button>
+          <button type="button" class="utility-button" id="export-csv">Export CSV</button>
+          <button type="button" class="utility-button" id="print-report">Print / PDF</button>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-heading">
+            <div>
+              <span>Growth over time</span>
+              <small id="chart-caption">Monthly estimate</small>
+            </div>
+            <div class="legend">
+              <span><i class="dot invested-dot"></i>Invested</span>
+              <span><i class="dot growth-dot"></i>Growth</span>
+            </div>
+          </div>
+          <canvas id="growth-chart" height="220" aria-label="Investment growth chart"></canvas>
+        </div>
+
+        <div class="breakdown-card">
+          <div class="breakdown-heading">
+            <div>
+              <span id="breakdown-title">Annual breakdown</span>
+              <small id="breakdown-subtitle">Year-by-year balance and contributions</small>
+            </div>
+            <button type="button" class="table-toggle" id="table-toggle" aria-expanded="false">View table</button>
+          </div>
+          <div class="table-wrap" id="table-wrap" hidden>
+            <table>
+              <thead>
+                <tr><th id="breakdown-period-header">Year</th><th>Invested</th><th>Growth</th><th>Balance</th></tr>
+              </thead>
+              <tbody id="breakdown-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          <span>IMPORTANT</span>
+          This projection is for illustration only and is not a guarantee of future returns. Fees, withdrawal conditions and market risks may apply.
+        </p>
+      </section>
+    </section>
+    <footer class="site-credit">Made with ❤️ by Hansaka Mapalagama</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

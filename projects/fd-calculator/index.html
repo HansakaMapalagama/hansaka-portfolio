@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="Plan a fixed deposit and estimate its maturity value, interest, and regular payouts with FD Planner.">
+  <title>FD Planner — Make your deposit plan clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  color-scheme: dark;
+  --page: #111a24;
+  --surface: #192633;
+  --raised: #243746;
+  --line: rgba(195, 220, 232, 0.13);
+  --text: #eef5f8;
+  --muted: #9db0bb;
+  --accent: #73d0dc;
+  --accent-bright: #a5e8ed;
+  --deep: #087f91;
+  --font: "DM Sans", sans-serif;
+  --display: "Manrope", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 75% 15%, rgba(71, 166, 188, 0.17), transparent 34rem),
+    radial-gradient(ellipse at 4% 45%, rgba(48, 117, 143, 0.12), transparent 30rem),
+    var(--page);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+a { color: inherit; text-decoration: none; }
+.page { width: min(1600px, calc(100% - 36px)); margin: 0 auto; }
+.topbar {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: inline-flex; align-items: center; gap: 11px; }
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-bright);
+  background: rgba(115, 208, 220, 0.11);
+  border: 1px solid rgba(115, 208, 220, 0.2);
+  border-radius: 12px;
+}
+.brand-mark svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.brand-name { display: block; font: 800 17px var(--display); letter-spacing: -0.04em; }
+.brand-caption { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; }
+.nav { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.nav > a:not(.nav-cta):hover { color: var(--text); }
+.nav-cta, .button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 43px;
+  padding: 0 17px;
+  color: #10232b;
+  background: var(--accent-bright);
+  border: 1px solid var(--accent-bright);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+.nav-cta:hover, .button-primary:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 8px 26px rgba(71, 166, 188, 0.18); }
+.button-primary svg, .button-secondary svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+.hero {
+  min-height: 608px;
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 42px;
+  padding: 70px 0 77px;
+}
+.hero-copy { position: relative; z-index: 1; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.eyebrow::before { width: 21px; height: 1px; content: ""; background: currentColor; }
+h1 { max-width: 590px; margin: 23px 0 17px; font: 800 clamp(43px, 5.3vw, 68px)/1.08 var(--display); letter-spacing: -0.065em; }
+h1 em { color: var(--accent); font-style: normal; }
+.hero-description { max-width: 450px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+.button-primary { min-height: 49px; padding: 0 20px; font-size: 13px; }
+.button-secondary {
+  min-height: 49px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.button-secondary:hover { border-color: rgba(115, 208, 220, 0.45); background: rgba(255,255,255,0.03); }
+.trust-note { display: flex; align-items: center; gap: 8px; margin-top: 23px; color: var(--muted); font-size: 11px; }
+.trust-note svg { width: 14px; height: 14px; fill: none; stroke: var(--accent); stroke-width: 1.7; }
+
+.visual { position: relative; min-width: 0; padding: 18px 0; }
+.visual-glow { position: absolute; inset: 14% 4% 10%; background: rgba(71, 166, 188, 0.2); filter: blur(70px); pointer-events: none; }
+.dashboard {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: linear-gradient(145deg, var(--raised), var(--surface));
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.25), inset 0 1px rgba(255,255,255,0.035);
+  transform: perspective(1100px) rotateY(-5deg) rotateX(2deg);
+}
+.dash-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 19px; border-bottom: 1px solid var(--line); }
+.dash-title { font-size: 12px; font-weight: 800; }
+.dash-title span { margin-left: 5px; color: var(--accent); }
+.dash-subtitle { margin-top: 4px; color: var(--muted); font-size: 10px; }
+.dash-period { padding: 7px 9px; color: var(--muted); border: 1px solid var(--line); border-radius: 7px; font-size: 10px; }
+.amount-card { margin-top: 17px; padding: 18px; border: 1px solid rgba(115, 208, 220, 0.2); border-radius: 12px; background: linear-gradient(115deg, #075b6a, #087f91); }
+.amount-label { color: #d3f0f2; font-size: 9px; font-weight: 800; letter-spacing: 0.11em; }
+.amount-value { margin-top: 7px; color: #f3fcfd; font: 800 29px var(--display); letter-spacing: -0.05em; }
+.amount-value small { font: 700 13px var(--font); }
+.amount-change { margin-top: 5px; color: #d9eff1; font-size: 9px; }
+.growth-area { min-height: 116px; display: flex; align-items: center; gap: 17px; margin: 13px 0; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,0.025); }
+.growth-icon { width: 49px; height: 49px; flex: 0 0 49px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 13px; background: var(--raised); color: var(--accent); }
+.growth-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.growth-copy { display: flex; flex-direction: column; }
+.growth-copy span { color: var(--muted); font-size: 9px; }
+.growth-copy strong { margin-top: 5px; font: 800 16px var(--display); }
+.growth-copy small { margin-top: 5px; color: var(--accent); font-size: 9px; }
+.dash-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.mini-stat { padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,0.025); }
+.mini-label { color: var(--muted); font-size: 9px; }
+.mini-value { margin-top: 6px; font: 800 14px var(--display); }
+.mini-value.positive { color: var(--accent); }
+.float-note { position: absolute; right: -24px; bottom: 1px; display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--raised); box-shadow: 0 14px 36px rgba(0,0,0,0.24); transform: rotate(2deg); }
+.float-icon { width: 29px; height: 29px; display: grid; place-items: center; color: var(--accent); background: rgba(115, 208, 220, 0.11); border-radius: 8px; }
+.float-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.float-title { font-size: 9px; font-weight: 800; }
+.float-copy { margin-top: 3px; color: var(--muted); font-size: 8px; }
+
+.proof { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; align-items: center; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.proof-intro { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.proof-item { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 12px; font-weight: 700; }
+.proof-item svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.features { padding: 96px 0 93px; }
+.section-heading { max-width: 520px; margin-bottom: 34px; }
+.section-heading h2 { margin: 14px 0 9px; font: 800 clamp(29px, 3.5vw, 42px)/1.18 var(--display); letter-spacing: -0.05em; }
+.section-heading p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.feature { min-height: 198px; padding: 22px; border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, var(--raised), var(--surface)); transition: transform 200ms ease, border-color 200ms ease; }
+.feature:hover { transform: translateY(-4px); border-color: rgba(115, 208, 220, 0.35); }
+.feature-icon { width: 36px; height: 36px; display: grid; place-items: center; color: var(--accent); background: rgba(115, 208, 220, 0.11); border-radius: 10px; }
+.feature-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.feature h3 { margin: 18px 0 7px; font: 800 14px var(--display); }
+.feature p { max-width: 290px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.closing { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-bottom: 70px; padding: 30px 34px; border: 1px solid rgba(115, 208, 220, 0.18); border-radius: 15px; background: radial-gradient(ellipse at 80% 50%, rgba(71, 166, 188, 0.16), transparent 55%), var(--raised); }
+.closing h2 { margin: 0; font: 800 24px var(--display); letter-spacing: -0.04em; }
+.closing p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+footer { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.disclaimer { max-width: 560px; text-align: right; line-height: 1.65; }
+
+@media (max-width: 800px) {
+  .page { width: min(100% - 40px, 600px); }
+  .nav > a:not(.nav-cta) { display: none; }
+  .hero { min-height: auto; grid-template-columns: 1fr; gap: 35px; padding: 66px 0 58px; }
+  .hero-copy { max-width: 600px; }
+  .visual { width: min(100% - 12px, 520px); margin: 0 auto; }
+  .dashboard { transform: none; }
+  .float-note { right: -12px; }
+  .proof { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .proof-intro { grid-column: 1 / -1; }
+  .features { padding: 72px 0; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature { min-height: 0; }
+  .feature p { max-width: 460px; }
+}
+
+@media (max-width: 520px) {
+  .page { width: calc(100% - 36px); }
+  .topbar { height: 72px; }
+  .brand-mark { width: 35px; height: 35px; }
+  .nav { gap: 8px; }
+  .nav-cta { min-height: 38px; padding: 0 12px; font-size: 10px; }
+  .hero { padding: 54px 0 48px; }
+  h1 { font-size: clamp(42px, 12vw, 57px); }
+  .hero-description { font-size: 13px; }
+  .hero-actions { align-items: stretch; flex-direction: column; }
+  .hero-actions a { width: 100%; }
+  .dashboard { padding: 16px; }
+  .amount-value { font-size: 24px; }
+  .growth-area { gap: 12px; padding: 10px 12px; }
+  .float-note { right: -7px; bottom: -7px; }
+  .proof { gap: 16px 10px; }
+  .proof-item { align-items: flex-start; font-size: 11px; }
+  .closing { align-items: flex-start; flex-direction: column; padding: 24px 21px; }
+  .closing h2 { font-size: 21px; }
+  footer { flex-direction: column; }
+  .disclaimer { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="FD Planner home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 10h10M7 14h4M7 3v3m10-3v3"/></svg>
+        </span>
+        <span>
+          <strong class="brand-name">FD Planner</strong>
+          <span class="brand-caption">FIXED DEPOSIT PLANNER</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#why">Why plan?</a>
+        <a href="#features">What you can estimate</a>
+        <a class="nav-cta" href="app.html">Open calculator</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow">Make your money plan clearer</span>
+          <h1 id="hero-title">A clearer view of your <em>fixed deposit.</em></h1>
+          <p class="hero-description">Estimate what your deposit could grow to, compare interest options, and understand the payouts before you choose a term.</p>
+
+          <div class="hero-actions">
+            <a class="button-primary" href="app.html">
+              Plan my deposit
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="button-secondary" href="#why">Learn more</a>
+          </div>
+
+          <div class="trust-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Your figures stay in your browser
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Illustrative fixed deposit estimate">
+          <div class="visual-glow"></div>
+          <article class="dashboard">
+            <div class="dash-top">
+              <div>
+                <div class="dash-title">FD Planner<span aria-hidden="true">↗</span></div>
+                <div class="dash-subtitle">Illustrative example · 12 months</div>
+              </div>
+              <span class="dash-period">Quarterly</span>
+            </div>
+
+            <div class="amount-card">
+              <div class="amount-label">POTENTIAL MATURITY VALUE</div>
+              <div class="amount-value"><small>Rs</small> 554,603.60</div>
+              <div class="amount-change">From Rs 500,000 at 10.5% p.a.</div>
+            </div>
+
+            <div class="growth-area">
+              <div class="growth-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 17 10 11l4 4 6-8"/><path d="M15 7h5v5"/></svg>
+              </div>
+              <div class="growth-copy">
+                <span>Estimated interest</span>
+                <strong>Rs 54,603.60</strong>
+                <small>Compounded quarterly</small>
+              </div>
+            </div>
+
+            <div class="dash-bottom">
+              <div class="mini-stat">
+                <div class="mini-label">MONTHLY PAYOUT OPTION</div>
+                <div class="mini-value">Rs 4,375.00</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-label">TERM OPTIONS</div>
+                <div class="mini-value positive">1–120 months</div>
+              </div>
+            </div>
+          </article>
+          <div class="float-note">
+            <span class="float-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 10h10M7 14h4"/></svg>
+            </span>
+            <span>
+              <div class="float-title">Compare your options</div>
+              <div class="float-copy">Compounding or regular interest</div>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof" id="why" aria-label="Why plan a fixed deposit">
+        <p class="proof-intro">Understand the estimate before you decide.</p>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7"/></svg>
+          See potential maturity value
+        </div>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+          Compare interest options
+        </div>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Private, browser-based tool
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="section-heading">
+          <span class="eyebrow">Simple deposit planning</span>
+          <h2>See the details that shape your return.</h2>
+          <p>Enter a few details to explore an estimate. It is a planning aid, not a bank quote.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16V9m4 7v-4m4 4v-6"/></svg></span>
+            <h3>Estimate maturity value</h3>
+            <p>See how your deposit and annual rate could add up over the selected term.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 4v6m10-6v6M5 12h14v8H5z"/><path d="M9 16h6"/></svg></span>
+            <h3>Choose how interest works</h3>
+            <p>Compare reinvesting interest with receiving estimated monthly or quarterly payouts.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg></span>
+            <h3>Plan privately</h3>
+            <p>Calculations run in your browser. No account is needed to explore an estimate.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="closing" aria-label="Get started">
+        <div>
+          <h2>Ready to run your numbers?</h2>
+          <p>Start with the amount, rate, and term you want to explore.</p>
+        </div>
+        <a class="button-primary" href="app.html">Open the calculator
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <span>FD Planner · Made with ❤️ by Hansaka Mapalagama</span>
+      <span class="disclaimer">Illustrative estimate only. Actual rates, tax, fees, compounding rules, and bank terms may differ.</span>
+    </footer>
+  </div>
+</body>
+</html>

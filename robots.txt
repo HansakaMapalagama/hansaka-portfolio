@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hansakamapalagama.vercel.app/sitemap.xml

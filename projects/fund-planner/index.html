@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1513">
+  <meta name="description" content="SafetyNet helps you plan and build an emergency savings fund for unexpected expenses.">
+  <title>SafetyNet - Build your financial cushion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+  color-scheme: dark;
+  --page: #1b1513;
+  --surface: #211916;
+  --raised: #2a1d18;
+  --line: rgba(255, 223, 206, 0.11);
+  --text: #fff4ed;
+  --muted: #c7aca0;
+  --accent: #e58a60;
+  --accent-bright: #ffd0a7;
+  --deep: #713728;
+  --font: "DM Sans", sans-serif;
+  --display: "Manrope", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 75% 15%, rgba(211, 112, 73, 0.18), transparent 34rem),
+    radial-gradient(ellipse at 4% 45%, rgba(161, 91, 63, 0.12), transparent 30rem),
+    var(--page);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+a { color: inherit; text-decoration: none; }
+.page { width: min(1160px, calc(100% - 64px)); margin: 0 auto; }
+.topbar {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: inline-flex; align-items: center; gap: 11px; }
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-bright);
+  background: rgba(229, 138, 96, 0.11);
+  border: 1px solid rgba(229, 138, 96, 0.18);
+  border-radius: 12px;
+}
+.brand-mark svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.brand-name { display: block; font: 800 17px var(--display); letter-spacing: -0.04em; }
+.brand-caption { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; }
+.nav { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.nav > a:not(.nav-cta):hover { color: var(--text); }
+.nav-cta, .button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 43px;
+  padding: 0 17px;
+  color: #3a2018;
+  background: var(--accent-bright);
+  border: 1px solid var(--accent-bright);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+.nav-cta:hover, .button-primary:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 8px 26px rgba(229, 138, 96, 0.16); }
+.button-primary svg, .button-secondary svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+.hero {
+  min-height: 608px;
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 42px;
+  padding: 70px 0 77px;
+}
+.hero-copy { position: relative; z-index: 1; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.eyebrow::before { width: 21px; height: 1px; content: ""; background: currentColor; }
+h1 { max-width: 590px; margin: 23px 0 17px; font: 800 clamp(43px, 5.3vw, 68px)/1.08 var(--display); letter-spacing: -0.065em; }
+h1 em { color: var(--accent); font-style: normal; }
+.hero-description { max-width: 450px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+.button-primary { min-height: 49px; padding: 0 20px; font-size: 13px; }
+.button-secondary {
+  min-height: 49px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.button-secondary:hover { border-color: rgba(229, 138, 96, 0.45); background: rgba(255,255,255,0.03); }
+.trust-note { display: flex; align-items: center; gap: 8px; margin-top: 23px; color: var(--muted); font-size: 11px; }
+.trust-note svg { width: 14px; height: 14px; fill: none; stroke: var(--accent); stroke-width: 1.7; }
+
+.visual { position: relative; min-width: 0; padding: 18px 0; }
+.visual-glow { position: absolute; inset: 14% 4% 10%; background: rgba(211, 112, 73, 0.2); filter: blur(70px); pointer-events: none; }
+.dashboard {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: linear-gradient(145deg, var(--raised), var(--surface));
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.25), inset 0 1px rgba(255,255,255,0.035);
+  transform: perspective(1100px) rotateY(-5deg) rotateX(2deg);
+}
+.dash-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 19px; border-bottom: 1px solid var(--line); }
+.dash-title { font-size: 12px; font-weight: 800; }
+.dash-subtitle { margin-top: 4px; color: var(--muted); font-size: 10px; }
+.dash-period { padding: 7px 9px; color: var(--muted); border: 1px solid var(--line); border-radius: 7px; font-size: 10px; }
+.target-card { margin-top: 17px; padding: 18px; border: 1px solid rgba(229, 138, 96, 0.15); border-radius: 12px; background: linear-gradient(115deg, #713728, #a85233); }
+.target-label { color: #f1d6c7; font-size: 9px; font-weight: 800; letter-spacing: 0.11em; }
+.target-value { margin-top: 7px; color: #fff8f3; font: 800 29px var(--display); letter-spacing: -0.05em; }
+.target-value small { font: 700 13px var(--font); }
+.target-change { margin-top: 5px; color: #f5dfd3; font-size: 9px; }
+.progress-area { min-height: 142px; display: flex; align-items: center; gap: 21px; margin: 13px 0; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,0.025); }
+.progress-ring { width: 108px; height: 108px; flex: 0 0 108px; display: grid; place-items: center; align-content: center; border: 10px solid var(--accent); border-right-color: var(--line); border-radius: 50%; text-align: center; }
+.progress-ring strong { display: block; font: 800 20px var(--display); }
+.progress-ring span { color: var(--muted); font-size: 8px; text-transform: uppercase; }
+.progress-copy { display: flex; flex-direction: column; }
+.progress-copy span { color: var(--muted); font-size: 9px; }
+.progress-copy strong { margin-top: 5px; font: 800 16px var(--display); }
+.progress-copy small { margin-top: 5px; color: var(--accent); font-size: 9px; }
+.dash-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.mini-stat { padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,0.025); }
+.mini-label { color: var(--muted); font-size: 9px; }
+.mini-value { margin-top: 6px; font: 800 14px var(--display); }
+.mini-value.positive { color: var(--accent); }
+.float-note { position: absolute; right: -24px; bottom: 1px; display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--raised); box-shadow: 0 14px 36px rgba(0,0,0,0.24); transform: rotate(2deg); }
+.float-icon { width: 29px; height: 29px; display: grid; place-items: center; color: var(--accent); background: rgba(229, 138, 96, 0.11); border-radius: 8px; }
+.float-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.float-title { font-size: 9px; font-weight: 800; }
+.float-copy { margin-top: 3px; color: var(--muted); font-size: 8px; }
+
+.proof { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; align-items: center; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.proof-intro { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.proof-item { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 12px; font-weight: 700; }
+.proof-item svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: var(--accent); stroke-width: 1.6; }
+.features { padding: 96px 0 93px; }
+.section-heading { max-width: 520px; margin-bottom: 34px; }
+.section-heading h2 { margin: 14px 0 9px; font: 800 clamp(29px, 3.5vw, 42px)/1.18 var(--display); letter-spacing: -0.05em; }
+.section-heading p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.feature { min-height: 198px; padding: 22px; border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, var(--raised), var(--surface)); transition: transform 200ms ease, border-color 200ms ease; }
+.feature:hover { transform: translateY(-4px); border-color: rgba(229, 138, 96, 0.35); }
+.feature-icon { width: 36px; height: 36px; display: grid; place-items: center; color: var(--accent); background: rgba(229, 138, 96, 0.11); border-radius: 10px; }
+.feature-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.feature h3 { margin: 18px 0 7px; font: 800 14px var(--display); }
+.feature p { max-width: 290px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.closing { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-bottom: 70px; padding: 30px 34px; border: 1px solid rgba(229, 138, 96, 0.17); border-radius: 15px; background: radial-gradient(ellipse at 80% 50%, rgba(211, 112, 73, 0.16), transparent 55%), var(--raised); }
+.closing h2 { margin: 0; font: 800 24px var(--display); letter-spacing: -0.04em; }
+.closing p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+footer { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.disclaimer { max-width: 560px; text-align: right; line-height: 1.65; }
+
+@media (max-width: 800px) {
+  .page { width: min(100% - 40px, 600px); }
+  .nav > a:not(.nav-cta) { display: none; }
+  .hero { min-height: auto; grid-template-columns: 1fr; gap: 35px; padding: 66px 0 58px; }
+  .hero-copy { max-width: 600px; }
+  .visual { width: min(100% - 12px, 520px); margin: 0 auto; }
+  .dashboard { transform: none; }
+  .float-note { right: -12px; }
+  .proof { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .proof-intro { grid-column: 1 / -1; }
+  .features { padding: 72px 0; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature { min-height: 0; }
+  .feature p { max-width: 460px; }
+}
+
+@media (max-width: 520px) {
+  .page { width: calc(100% - 36px); }
+  .topbar { height: 72px; }
+  .brand-mark { width: 35px; height: 35px; }
+  .nav { gap: 8px; }
+  .nav-cta { min-height: 38px; padding: 0 12px; font-size: 10px; }
+  .hero { padding: 54px 0 48px; }
+  h1 { font-size: clamp(42px, 12vw, 57px); }
+  .hero-description { font-size: 13px; }
+  .hero-actions { align-items: stretch; flex-direction: column; }
+  .hero-actions a { width: 100%; }
+  .dashboard { padding: 16px; }
+  .progress-area { gap: 12px; padding: 10px 12px; }
+  .progress-ring { width: 92px; height: 92px; flex-basis: 92px; }
+  .target-value { font-size: 24px; }
+  .float-note { right: -7px; bottom: -7px; }
+  .proof { gap: 16px 10px; }
+  .proof-item { align-items: flex-start; font-size: 11px; }
+  .closing { align-items: flex-start; flex-direction: column; padding: 24px 21px; }
+  .closing h2 { font-size: 21px; }
+  footer { flex-direction: column; }
+  .disclaimer { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SafetyNet home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+        </span>
+        <span>
+          <strong class="brand-name">SafetyNet</strong>
+          <span class="brand-caption">EMERGENCY FUND PLANNER</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#why">Why it matters</a>
+        <a href="#features">How it works</a>
+        <a class="nav-cta" href="app.html">Open planner</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow">Be ready for the unexpected</span>
+          <h1 id="hero-title">A safety net for <em>whatever comes next.</em></h1>
+          <p class="hero-description">Know exactly how much to save, how long it will take, and what milestone to aim for next.</p>
+
+          <div class="hero-actions">
+            <a class="button-primary" href="app.html">
+              Build my fund
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="button-secondary" href="#why">Learn more</a>
+          </div>
+
+          <div class="trust-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Private and local - your figures stay in your browser
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Emergency fund preview">
+          <div class="visual-glow"></div>
+          <article class="dashboard">
+            <div class="dash-top">
+              <div>
+                <div class="dash-title">Emergency fund<span aria-hidden="true">↗</span></div>
+                <div class="dash-subtitle">Personal safety plan</div>
+              </div>
+              <span class="dash-period">6 months</span>
+            </div>
+
+            <div class="target-card">
+              <div class="target-label">RECOMMENDED FUND</div>
+              <div class="target-value"><small>Rs</small> 390,000</div>
+              <div class="target-change">Based on essential monthly expenses</div>
+            </div>
+
+            <div class="progress-area">
+              <div class="progress-ring"><strong>31%</strong><span>funded</span></div>
+              <div class="progress-copy">
+                <span>Already saved</span>
+                <strong>Rs 120,000</strong>
+                <small>Rs 270,000 remaining</small>
+              </div>
+            </div>
+
+            <div class="dash-bottom">
+              <div class="mini-stat">
+                <div class="mini-label">MONTHLY PLAN</div>
+                <div class="mini-value">Rs 15,000</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-label">TIME TO GOAL</div>
+                <div class="mini-value positive">18 months</div>
+              </div>
+            </div>
+          </article>
+          <div class="float-note">
+            <span class="float-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+            </span>
+            <div>
+              <div class="float-title">Protect your progress</div>
+              <div class="float-copy">Keep it separate and accessible</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof" id="why" aria-label="Why an emergency fund matters">
+        <p class="proof-intro">A calm plan for life's expensive surprises.</p>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg>
+          3-12 month options
+        </div>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7"/></svg>
+          Clear saving timeline
+        </div>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Stored on your device
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="section-heading">
+          <span class="eyebrow">Simple planning</span>
+          <h2>Turn uncertainty into a monthly plan.</h2>
+          <p>Enter a few numbers and see what your safety fund should look like.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16V9m4 7v-4m4 4v-6"/></svg></span>
+            <h3>Set the right target</h3>
+            <p>Choose 3, 6, or 12 months based on your essential costs and circumstances.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+            <h3>See your timeline</h3>
+            <p>Compare your current savings with a monthly contribution and estimated finish date.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
+            <h3>Save privately</h3>
+            <p>Save and reload your plan locally without creating an account or sharing personal details.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="closing" aria-label="Get started">
+        <div>
+          <h2>Ready to build your safety net?</h2>
+          <p>Start with the essential costs you would need to cover.</p>
+        </div>
+        <a class="button-primary" href="app.html">Open the calculator
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <span>© SafetyNet · Made with ❤️ by Hansaka Mapalagama</span>
+      <span class="disclaimer">Illustrative planning tool only. Personal circumstances and investment conditions may affect your needs.</span>
+    </footer>
+  </div>
+</body>
+</html>

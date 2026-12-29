@@ -1,0 +1,36 @@
+# Hansaka Mapalagama
+
+> Portfolio of Hansaka Mapalagama — bridging creative web development, AI workflows, and modern UI design to build fast, interactive digital experiences.
+
+## Overview
+
+- [Home](https://hansakamapalagama.vercel.app/#home): Introduction and interactive hero section.
+- [About & Skills](https://hansakamapalagama.vercel.app/#about): Core technical skills and background.
+- [Services](https://hansakamapalagama.vercel.app/#services): Web development, UI/UX & graphics, web systems, and Linux/security setup.
+- [Featured Projects](https://hansakamapalagama.vercel.app/#portfolio): Interactive personal finance and investment planning tools.
+- [Contact](https://hansakamapalagama.vercel.app/#contact): Contact form for inquiries.
+- [Connect](https://hansakamapalagama.vercel.app/#connect): Phone, WhatsApp, and social profile links.
+
+## Skills & Services
+
+- **Frontend Dev**: HTML5, CSS3, JavaScript, GSAP Animations, responsive and interactive websites.
+- **Web Systems**: PHP, MySQL, custom backend logic, and modern web architecture.
+- **Cybersecurity & Linux**: Kali Linux, ethical hacking tools, and network router configuration.
+- **Graphic & Creative Design**: Digital cover templates, vector art, and modern UI/UX layouts.
+
+## Featured Projects
+
+- **SafetyNet — Emergency Fund Planner**: Plan an emergency savings goal from essential expenses, track progress, and estimate time to reach your safety cushion.
+- **FD Planner — Fixed Deposit Calculator**: Explore estimated maturity values, interest earnings, and payout options to compare fixed-deposit plans.
+- **Fundwise — Unit Trust Planner**: Model potential investment growth with contribution schedules, return scenarios, fees, inflation, and tax assumptions.
+
+## Connect
+
+- Phone: +94702008728
+- WhatsApp: [https://wa.me/94717105999](https://wa.me/94717105999?text=Hi%20Hansaka!)
+- GitHub: [https://github.com/hansakamapalagama](https://github.com/hansakamapalagama)
+- Facebook: [https://facebook.com/hansakamapalagama](https://facebook.com/hansakamapalagama)
+- Instagram: [https://instagram.com/hansakamapalagama](https://instagram.com/hansakamapalagama)
+- Threads: [https://threads.net/hansakamapalagama](https://threads.net/hansakamapalagama)
+- TikTok: [https://tiktok.com/@hansakamapalagama](https://tiktok.com/@hansakamapalagama)
+- Telegram: [https://t.me/hansakamapalagama](https://t.me/hansakamapalagama)

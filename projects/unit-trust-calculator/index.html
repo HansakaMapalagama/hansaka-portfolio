@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Plan your unit trust investments with Fundwise, a private, local investment projection planner.">
+  <title>Fundwise — Plan a future you believe in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07130f;
+      --surface: #0e1e17;
+      --surface-raised: #14271e;
+      --line: rgba(224, 242, 231, .1);
+      --text: #f1f7f1;
+      --muted: #9bab9f;
+      --green: #b7f36b;
+      --green-dark: #193522;
+      --mint: #78d5a2;
+      --font: "DM Sans", "Noto Sans Sinhala", sans-serif;
+      --display: "Manrope", "Noto Sans Sinhala", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 75% 15%, rgba(52, 112, 67, .2), transparent 34rem),
+        radial-gradient(ellipse at 4% 45%, rgba(31, 82, 57, .14), transparent 30rem),
+        var(--bg);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1160px, calc(100% - 64px)); margin: 0 auto; }
+    .topbar {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      background: rgba(183, 243, 107, .1);
+      border: 1px solid rgba(183, 243, 107, .19);
+      border-radius: 12px;
+    }
+    .brand-mark svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .brand-name { font: 800 17px var(--display); letter-spacing: -.04em; }
+    .brand-caption { margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+    .nav { display: flex; align-items: center; gap: 31px; color: #b4c0b7; font-size: 13px; font-weight: 600; }
+    .nav > a:not(.nav-cta):hover { color: var(--text); }
+    .nav-cta, .button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 43px;
+      padding: 0 17px;
+      color: #14220e;
+      background: var(--green);
+      border: 1px solid var(--green);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .nav-cta:hover, .button-primary:hover {
+      transform: translateY(-2px);
+      background: #c9ff80;
+      box-shadow: 0 8px 26px rgba(183, 243, 107, .16);
+    }
+    .button-primary svg, .button-secondary svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+    .hero {
+      min-height: 608px;
+      display: grid;
+      grid-template-columns: 1fr .95fr;
+      align-items: center;
+      gap: 42px;
+      padding: 70px 0 77px;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 21px; height: 1px; content: ""; background: currentColor; }
+    h1 {
+      max-width: 590px;
+      margin: 23px 0 17px;
+      font: 600 clamp(43px, 5.3vw, 68px)/1.08 var(--display);
+      letter-spacing: -.065em;
+    }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-description {
+      max-width: 450px;
+      margin: 0;
+      color: #a7b5ab;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .sinhala-line {
+      margin: 12px 0 0;
+      color: #c2cec5;
+      font-family: "Noto Sans Sinhala", var(--font);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+    .button-primary { min-height: 49px; padding: 0 20px; font-size: 13px; }
+    .button-secondary {
+      min-height: 49px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 16px;
+      color: #d3ddd5;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .button-secondary:hover { border-color: rgba(183, 243, 107, .45); background: rgba(255,255,255,.03); }
+    .trust-note { display: flex; align-items: center; gap: 8px; margin-top: 23px; color: #819187; font-size: 11px; }
+    .trust-note svg { width: 14px; height: 14px; fill: none; stroke: var(--mint); stroke-width: 1.7; }
+
+    .visual { position: relative; min-width: 0; padding: 18px 0; }
+    .visual-glow {
+      position: absolute;
+      inset: 14% 4% 10%;
+      background: rgba(63, 135, 80, .2);
+      filter: blur(70px);
+      pointer-events: none;
+    }
+    .dashboard {
+      position: relative;
+      overflow: hidden;
+      padding: 23px;
+      border: 1px solid rgba(207, 238, 216, .15);
+      border-radius: 19px;
+      background: linear-gradient(145deg, rgba(23, 45, 33, .97), rgba(11, 26, 19, .98));
+      box-shadow: 0 32px 90px rgba(0, 0, 0, .35), inset 0 1px rgba(255,255,255,.035);
+      transform: perspective(1100px) rotateY(-5deg) rotateX(2deg);
+    }
+    .dash-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 19px; border-bottom: 1px solid var(--line); }
+    .dash-title { font-size: 12px; font-weight: 700; }
+    .dash-subtitle { margin-top: 4px; color: #829288; font-size: 10px; }
+    .dash-period { padding: 7px 9px; color: #aebcb1; border: 1px solid var(--line); border-radius: 7px; font-size: 10px; }
+    .balance-card {
+      position: relative;
+      overflow: hidden;
+      margin-top: 17px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(183, 243, 107, .12);
+      border-radius: 12px;
+      background: linear-gradient(115deg, rgba(50, 93, 56, .64), rgba(23, 57, 37, .82));
+    }
+    .balance-label { color: #bdd0c0; font-size: 10px; font-weight: 600; letter-spacing: .1em; }
+    .balance-value { margin-top: 7px; font: 700 29px var(--display); letter-spacing: -.05em; }
+    .balance-value small { color: #bdc9bf; font: 500 13px var(--font); letter-spacing: 0; }
+    .balance-change { margin-top: 5px; color: var(--green); font-size: 10px; font-weight: 600; }
+    .chart { width: 100%; height: 140px; display: block; margin-top: 7px; overflow: visible; }
+    .chart-grid { stroke: rgba(222, 241, 226, .09); stroke-width: 1; }
+    .chart-area { fill: url(#areaFill); }
+    .chart-line { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-dot { fill: var(--green); stroke: #21412b; stroke-width: 4; }
+    .chart-label { fill: #819187; font: 10px var(--font); }
+    .dash-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .mini-stat { padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.025); }
+    .mini-label { color: #91a096; font-size: 10px; }
+    .mini-value { margin-top: 6px; font: 700 14px var(--display); }
+    .mini-value.positive { color: var(--mint); }
+    .float-note {
+      position: absolute;
+      right: -24px;
+      bottom: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border: 1px solid rgba(219, 242, 225, .13);
+      border-radius: 11px;
+      background: #15291e;
+      box-shadow: 0 14px 36px rgba(0,0,0,.24);
+      transform: rotate(2deg);
+    }
+    .float-icon { width: 29px; height: 29px; display: grid; place-items: center; color: var(--green); background: rgba(183, 243, 107, .1); border-radius: 8px; }
+    .float-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .float-title { font-size: 10px; font-weight: 700; }
+    .float-copy { margin-top: 3px; color: #91a096; font-size: 9px; }
+
+    .proof {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr 1fr;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .proof-intro { color: #aab8ae; font-size: 12px; line-height: 1.6; }
+    .proof-item { display: flex; align-items: center; gap: 10px; color: #d5dfd7; font-size: 12px; font-weight: 600; }
+    .proof-item svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: var(--mint); stroke-width: 1.6; }
+
+    .features { padding: 96px 0 93px; }
+    .section-heading { max-width: 520px; margin-bottom: 34px; }
+    .section-heading h2 { margin: 14px 0 9px; font: 600 clamp(29px, 3.5vw, 42px)/1.18 var(--display); letter-spacing: -.05em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature {
+      min-height: 198px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(19, 38, 28, .9), rgba(11, 24, 18, .8));
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .feature:hover { transform: translateY(-4px); border-color: rgba(183, 243, 107, .27); }
+    .feature-icon { width: 36px; height: 36px; display: grid; place-items: center; color: var(--green); background: rgba(183, 243, 107, .09); border-radius: 10px; }
+    .feature-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .feature h3 { margin: 18px 0 7px; font: 700 14px var(--display); }
+    .feature p { max-width: 290px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+
+    .closing {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 70px;
+      padding: 30px 34px;
+      border: 1px solid rgba(183, 243, 107, .17);
+      border-radius: 15px;
+      background: radial-gradient(ellipse at 80% 50%, rgba(67, 117, 58, .24), transparent 55%), #102117;
+    }
+    .closing h2 { margin: 0; font: 600 24px var(--display); letter-spacing: -.04em; }
+    .closing p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0 26px; border-top: 1px solid var(--line); color: #7e8d83; font-size: 11px; }
+    .credit { font-size: 13px; font-weight: 400; }
+    .disclaimer { max-width: 560px; text-align: right; line-height: 1.65; }
+
+    @media (max-width: 800px) {
+      .page { width: min(100% - 40px, 600px); }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 35px; padding: 66px 0 58px; }
+      .hero-copy { max-width: 600px; }
+      .visual { width: min(100% - 12px, 520px); margin: 0 auto; }
+      .dashboard { transform: none; }
+      .float-note { right: -12px; }
+      .proof { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .proof-intro { grid-column: 1 / -1; }
+      .features { padding: 72px 0; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: 0; }
+      .feature p { max-width: 460px; }
+    }
+    @media (max-width: 520px) {
+      .page { width: calc(100% - 36px); }
+      .topbar { height: 72px; }
+      .brand-mark { width: 35px; height: 35px; }
+      .nav { gap: 12px; }
+      .nav > a:not(.nav-cta) { display: none; }
+      .nav-cta { min-height: 38px; padding: 0 12px; font-size: 11px; }
+      .hero { padding: 54px 0 48px; }
+      h1 { font-size: clamp(42px, 12vw, 57px); }
+      .hero-description { font-size: 13px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions a { width: 100%; }
+      .button-primary, .button-secondary { justify-content: center; }
+      .dashboard { padding: 16px; }
+      .balance-value { font-size: 24px; }
+      .chart { height: 120px; }
+      .float-note { right: -7px; bottom: -7px; }
+      .proof { gap: 16px 10px; }
+      .proof-item { align-items: flex-start; font-size: 11px; }
+      .closing { align-items: flex-start; flex-direction: column; padding: 24px 21px; }
+      .closing h2 { font-size: 21px; }
+      footer { flex-direction: column; }
+      .disclaimer { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Fundwise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7M16 6h4v4"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">Fundwise</span>
+          <span class="brand-caption">&nbsp;UNIT TRUST PLANNER</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#features">Why Fundwise</a>
+        <a href="app.html" class="nav-cta">Open calculator</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow">A clearer path to your goals</span>
+          <h1 id="hero-title">Make your money moves <em>with a plan.</em></h1>
+          <p class="hero-description">See how steady investing could grow over time. Explore your numbers, compare scenarios, and take your next step with confidence.</p>
+          <p class="sinhala-line" lang="si">ඔබේ අනාගතය — අදින් සැලසුම් කරමු.</p>
+          <div class="hero-actions">
+            <a class="button-primary" href="app.html">Plan your investment
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="button-secondary" href="#features">Discover how it works
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+          </div>
+          <div class="trust-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 2.9 8.3 7 10 4.1-1.7 7-5.3 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            Private by design. Your plans stay on this device.
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Illustration of an investment projection dashboard">
+          <div class="visual-glow" aria-hidden="true"></div>
+          <div class="dashboard">
+            <div class="dash-top">
+              <div>
+                <div class="dash-title">Your investment outlook</div>
+                <div class="dash-subtitle">A little progress, over time</div>
+              </div>
+              <span class="dash-period">10 years&nbsp;⌄</span>
+            </div>
+            <div class="balance-card">
+              <div class="balance-label">ILLUSTRATIVE PROJECTED VALUE</div>
+              <div class="balance-value"><small>Rs</small> 1,482,600</div>
+              <div class="balance-change">↗ &nbsp;An example, not a promise</div>
+            </div>
+            <svg class="chart" viewBox="0 0 460 150" role="img" aria-label="Illustrative chart showing a growing investment balance over ten years">
+              <defs>
+                <linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#b7f36b" stop-opacity=".2"/>
+                  <stop offset="1" stop-color="#b7f36b" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="chart-grid" d="M0 25H460M0 65H460M0 105H460"/>
+              <path class="chart-area" d="M8 125 55 116 102 110 149 92 196 98 243 70 290 76 337 49 384 40 430 13V140H8Z"/>
+              <path class="chart-line" d="M8 125 55 116 102 110 149 92 196 98 243 70 290 76 337 49 384 40 430 13"/>
+              <circle class="chart-dot" cx="430" cy="13" r="5"/>
+              <text class="chart-label" x="8" y="148">NOW</text>
+              <text class="chart-label" x="405" y="148">YEAR 10</text>
+            </svg>
+            <div class="dash-bottom">
+              <div class="mini-stat"><div class="mini-label">Total contributions</div><div class="mini-value">Rs 1,000,000</div></div>
+              <div class="mini-stat"><div class="mini-label">Estimated growth</div><div class="mini-value positive">+ Rs 482,600</div></div>
+            </div>
+          </div>
+          <div class="float-note" aria-hidden="true">
+            <span class="float-icon"><svg viewBox="0 0 24 24"><path d="M4 16 9 11l4 4 7-8M15 7h5v5"/></svg></span>
+            <span><span class="float-title">Small steps add up</span><span class="float-copy">See the long-term picture</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof" aria-label="Planner benefits">
+        <div class="proof-intro">A simple way to think ahead—without losing sight of what matters.</div>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 2.9 8.3 7 10 4.1-1.7 7-5.3 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          Private &amp; local
+        </div>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Your pace, your plan
+        </div>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7"/></svg>
+          Clear projections
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="section-heading">
+          <span class="eyebrow">Good decisions start with clarity</span>
+          <h2 id="features-title">A helpful view of what could be ahead.</h2>
+          <p>Turn a few simple assumptions into an easier-to-understand picture of your investment journey.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7M16 6h4v4"/></svg></span>
+            <h3>Explore your future value</h3>
+            <p>See how your starting balance, regular contributions, and time horizon can shape an estimate.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg></span>
+            <h3>Compare what-if scenarios</h3>
+            <p>Adjust assumptions and see how different possible return rates change your projection.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h3m2 0h3m-8 4h3m2 0h3"/></svg></span>
+            <h3>Keep the details in view</h3>
+            <p>Account for inflation and fees, review a year-by-year breakdown, and save or export your plan.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="closing" aria-label="Get started">
+        <div>
+          <h2>Ready to see your possibilities?</h2>
+          <p>Start with a few numbers. Adjust them whenever life changes.</p>
+        </div>
+        <a class="button-primary" href="app.html">Open the planner
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <span class="credit">© Fundwise · Made with ❤️ by Hansaka Mapalagama</span>
+      <span class="disclaimer">* Illustrations are examples only. Projections are not guarantees or financial advice; actual investment returns may differ.</span>
+    </footer>
+  </div>
+</body>
+</html>

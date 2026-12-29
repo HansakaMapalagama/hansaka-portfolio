@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1116">
+  <meta name="description" content="Personal finance calculators and planning tools built by Hansaka Mapalagama: FD Planner, SafetyNet, and Fundwise.">
+  <title>Projects — Hansaka Mapalagama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1116;
+      --surface: #121a21;
+      --surface-hover: #17212a;
+      --surface-raised: #1c2833;
+      --line: rgba(218, 232, 240, 0.10);
+      --line-strong: rgba(218, 232, 240, 0.18);
+      --text: #f0f5f7;
+      --muted: #96a8b3;
+      --accent: #dce8ee;
+      --badge-bg: rgba(255, 255, 255, 0.04);
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.34);
+
+      /* Per-app signature accents */
+      --fd: #73d0dc;
+      --fd-bright: #a5e8ed;
+      --fd-ink: #0c2229;
+      --fd-soft: rgba(115, 208, 220, 0.11);
+      --fd-border: rgba(115, 208, 220, 0.24);
+      --fd-glow: rgba(115, 208, 220, 0.16);
+
+      --sn: #e58a60;
+      --sn-bright: #ffd0a7;
+      --sn-ink: #341b12;
+      --sn-soft: rgba(229, 138, 96, 0.11);
+      --sn-border: rgba(229, 138, 96, 0.24);
+      --sn-glow: rgba(229, 138, 96, 0.16);
+
+      --fw: #b7f36b;
+      --fw-bright: #c9ff80;
+      --fw-ink: #14220e;
+      --fw-soft: rgba(183, 243, 107, 0.10);
+      --fw-border: rgba(183, 243, 107, 0.22);
+      --fw-glow: rgba(183, 243, 107, 0.14);
+
+      --font: "DM Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+      --display: "Manrope", "Noto Sans Sinhala", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      background: var(--bg);
+      overflow-x: clip;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    /* Animated Ambient Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(220, 236, 244, 0.14) 1px, transparent 1px);
+      background-size: 32px 32px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 28%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 28%, #000 0%, transparent 78%);
+      opacity: 0.42;
+    }
+
+    .ambient-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      opacity: 0.028;
+      mix-blend-mode: screen;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(115px);
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .orb-fd {
+      width: 52rem;
+      height: 38rem;
+      top: -16rem;
+      left: -14rem;
+      background: radial-gradient(circle at 45% 45%, rgba(115, 208, 220, 0.28) 0%, rgba(115, 208, 220, 0.08) 46%, transparent 74%);
+      animation: aurora-1 28s ease-in-out infinite;
+    }
+
+    .orb-sn {
+      width: 48rem;
+      height: 36rem;
+      top: -18rem;
+      left: 50%;
+      margin-left: -24rem;
+      background: radial-gradient(circle at 50% 50%, rgba(229, 138, 96, 0.25) 0%, rgba(229, 138, 96, 0.07) 48%, transparent 74%);
+      animation: aurora-2 34s ease-in-out infinite;
+    }
+
+    .orb-fw {
+      width: 50rem;
+      height: 38rem;
+      top: -8rem;
+      right: -16rem;
+      background: radial-gradient(circle at 55% 45%, rgba(183, 243, 107, 0.22) 0%, rgba(120, 213, 162, 0.08) 48%, transparent 74%);
+      animation: aurora-3 30s ease-in-out infinite;
+    }
+
+    .orb-depth {
+      width: 56rem;
+      height: 36rem;
+      bottom: -20rem;
+      left: 50%;
+      margin-left: -28rem;
+      background: radial-gradient(circle at 50% 50%, rgba(86, 154, 186, 0.18) 0%, rgba(115, 208, 220, 0.05) 48%, transparent 74%);
+      animation: aurora-4 36s ease-in-out infinite;
+    }
+
+    @keyframes aurora-1 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.82; }
+      25%      { transform: translate3d(14vw, 8vh, 0) scale(1.12); opacity: 1; }
+      50%      { transform: translate3d(26vw, 2vh, 0) scale(0.96); opacity: 0.78; }
+      75%      { transform: translate3d(10vw, 14vh, 0) scale(1.08); opacity: 0.94; }
+    }
+
+    @keyframes aurora-2 {
+      0%, 100% { transform: translate3d(-4vw, 0, 0) scale(1); opacity: 0.76; }
+      33%      { transform: translate3d(10vw, 12vh, 0) scale(1.1); opacity: 0.96; }
+      66%      { transform: translate3d(-12vw, 16vh, 0) scale(0.94); opacity: 0.82; }
+    }
+
+    @keyframes aurora-3 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+      30%      { transform: translate3d(-12vw, 10vh, 0) scale(1.12); opacity: 0.95; }
+      60%      { transform: translate3d(-24vw, 22vh, 0) scale(0.98); opacity: 0.74; }
+      85%      { transform: translate3d(-6vw, 12vh, 0) scale(1.05); opacity: 0.88; }
+    }
+
+    @keyframes aurora-4 {
+      0%, 100% { transform: translate3d(-6vw, 0, 0) scale(1); opacity: 0.65; }
+      50%      { transform: translate3d(8vw, -10vh, 0) scale(1.15); opacity: 0.9; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding-bottom: 56px;
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-name {
+      display: block;
+      font: 800 16px/1.1 var(--display);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-caption {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .topbar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .topbar-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--line-strong);
+      background: var(--surface-raised);
+    }
+
+    .topbar-link svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .suite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .suite-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #78d5a2;
+      box-shadow: 0 0 0 3px rgba(120, 213, 162, 0.16);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    h1 {
+      max-width: 680px;
+      margin: 20px 0 14px;
+      font: 800 clamp(38px, 5vw, 60px)/1.07 var(--display);
+      letter-spacing: -0.055em;
+    }
+
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(100deg, var(--fd) 0%, var(--sn) 52%, var(--fw) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      max-width: 540px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .trust-row {
+      margin-top: 22px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .trust-item svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.85;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 18px;
+    }
+
+    .section-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .section-count {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      --card-accent: var(--fd);
+      --card-bright: var(--fd-bright);
+      --card-ink: var(--fd-ink);
+      --card-soft: var(--fd-soft);
+      --card-border: var(--fd-border);
+      --card-glow: var(--fd-glow);
+
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse 20rem 12rem at 92% -10%, var(--card-glow), transparent 72%),
+        var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .card[data-app="safetynet"] {
+      --card-accent: var(--sn);
+      --card-bright: var(--sn-bright);
+      --card-ink: var(--sn-ink);
+      --card-soft: var(--sn-soft);
+      --card-border: var(--sn-border);
+      --card-glow: var(--sn-glow);
+    }
+
+    .card[data-app="fundwise"] {
+      --card-accent: var(--fw);
+      --card-bright: var(--fw-bright);
+      --card-ink: var(--fw-ink);
+      --card-soft: var(--fw-soft);
+      --card-border: var(--fw-border);
+      --card-glow: var(--fw-glow);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-border);
+      background:
+        radial-gradient(ellipse 22rem 14rem at 92% -10%, var(--card-glow), transparent 72%),
+        var(--surface-hover);
+    }
+
+    .card:hover::after {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--card-accent);
+      background: var(--card-soft);
+      border: 1px solid var(--card-border);
+      flex-shrink: 0;
+    }
+
+    .app-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .folder-tag {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--badge-bg);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .app-kicker {
+      margin: 22px 0 6px;
+      color: var(--card-accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .card h2 {
+      margin: 0;
+      font: 800 24px/1.15 var(--display);
+      letter-spacing: -0.04em;
+    }
+
+    .card-desc {
+      margin: 12px 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 13px 14px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--badge-bg);
+    }
+
+    .meta-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 43px;
+      padding: 0 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform 160ms ease, filter 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .btn-primary {
+      flex: 1;
+      color: var(--card-ink);
+      background: var(--card-bright);
+      border: 1px solid var(--card-bright);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      border-color: var(--card-border);
+      background: var(--card-soft);
+    }
+
+    .btn-primary svg,
+    .btn-secondary svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Coming Soon Blurred Card */
+    .coming-card {
+      grid-column: 1 / -1;
+      position: relative;
+      min-height: 168px;
+      margin-top: 2px;
+      border-radius: 20px;
+      border: 1px dashed var(--line-strong);
+      background: var(--surface);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      user-select: none;
+    }
+
+    .coming-ghost {
+      position: absolute;
+      inset: 0;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      filter: blur(6px);
+      opacity: 0.42;
+      pointer-events: none;
+      transform: scale(1.02);
+    }
+
+    .ghost-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--badge-bg);
+    }
+
+    .ghost-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ghost-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--fd-soft), var(--fd-border));
+    }
+
+    .ghost-slot:nth-child(2) .ghost-icon {
+      background: linear-gradient(135deg, var(--sn-soft), var(--sn-border));
+    }
+
+    .ghost-slot:nth-child(3) .ghost-icon {
+      background: linear-gradient(135deg, var(--fw-soft), var(--fw-border));
+    }
+
+    .ghost-line {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--line-strong);
+    }
+
+    .ghost-line.short { width: 46%; }
+    .ghost-line.mid { width: 72%; }
+    .ghost-line.full { width: 100%; opacity: 0.65; }
+
+    .ghost-btn {
+      margin-top: auto;
+      height: 28px;
+      width: 58%;
+      border-radius: 8px;
+      background: var(--line-strong);
+      opacity: 0.55;
+    }
+
+    .coming-overlay {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--surface) 58%, transparent) 0%,
+        color-mix(in srgb, var(--surface) 74%, transparent) 100%
+      );
+    }
+
+    .coming-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: color-mix(in srgb, var(--surface-raised) 78%, transparent);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .coming-badge i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--fd);
+      box-shadow: 0 0 0 4px var(--fd-soft);
+      animation: coming-pulse 2.2s ease-in-out infinite;
+    }
+
+    .coming-overlay h3 {
+      margin: 2px 0 0;
+      font: 800 clamp(20px, 2.4vw, 24px)/1.2 var(--display);
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
+
+    .coming-overlay p {
+      margin: 0;
+      max-width: 460px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @keyframes coming-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .social-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-link {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--badge-bg);
+      color: var(--muted);
+      transition: transform 160ms ease, color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      color: var(--text);
+      border-color: var(--line-strong);
+      background: var(--surface-raised);
+    }
+
+    .social-link svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    footer code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--badge-bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        width: min(100% - 32px, 1180px);
+      }
+
+      .topbar {
+        height: 72px;
+      }
+
+      .suite-pill {
+        display: none;
+      }
+
+      .hero {
+        padding: 46px 0 34px;
+      }
+
+      .hero-desc {
+        font-size: 15px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .card-actions {
+        flex-direction: column;
+      }
+
+      .coming-ghost {
+        grid-template-columns: 1fr;
+      }
+
+      .ghost-slot:nth-child(n+2) {
+        display: none;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-fd"></span>
+    <span class="ambient-orb orb-sn"></span>
+    <span class="ambient-orb orb-fw"></span>
+    <span class="ambient-orb orb-depth"></span>
+    <span class="ambient-grid"></span>
+    <span class="ambient-grain"></span>
+  </div>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Portfolio Projects home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M6.5 4.5v15M17.5 4.5v15M6.5 12h11" stroke-width="2.4"/>
+          </svg>
+        </span>
+        <span>
+          <strong class="brand-name">Hansaka Mapalagama</strong>
+          <span class="brand-caption">PORTFOLIO · PROJECTS</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <span class="suite-pill"><i aria-hidden="true"></i>3 live projects</span>
+        <a class="topbar-link" href="../index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+          Portfolio
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <span class="eyebrow">Portfolio Projects</span>
+        <h1 id="hero-title">Plan every step of <em>your money.</em></h1>
+        <p class="hero-desc">Choose a calculator or planner below to model fixed deposits, build an emergency safety net, or project long-term unit trust growth.</p>
+        <div class="trust-row">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="10" rx="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+            Private by design — your figures stay in your browser
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v3m0 12v3M3 12h3m12 0h3"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+            No login or backend required
+          </span>
+        </div>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+        <div class="section-head">
+          <h2 id="projects-heading" class="section-label">Available Projects</h2>
+          <span class="section-count">3 apps</span>
+        </div>
+
+        <div class="grid">
+          <!-- FD Planner -->
+          <article class="card" data-app="fd">
+            <div class="card-top">
+              <span class="app-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="6" width="18" height="13" rx="2"/>
+                  <path d="M7 10h10M7 14h4M7 3v3m10-3v3"/>
+                </svg>
+              </span>
+              <span class="folder-tag">/fd-calculator</span>
+            </div>
+
+            <div class="app-kicker">Fixed Deposit Planner</div>
+            <h2>FD Planner</h2>
+            <p class="card-desc">Estimate what your fixed deposit could grow to, compare interest options, and understand regular payouts before choosing a term.</p>
+
+            <div class="meta-strip">
+              <div class="meta-item">
+                <span>Focus</span>
+                <strong>Maturity &amp; payouts</strong>
+              </div>
+              <div class="meta-item">
+                <span>Terms</span>
+                <strong>1–120 months</strong>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn-primary" href="fd-calculator/app.html">
+                Open calculator
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn-secondary" href="fd-calculator/index.html">Overview</a>
+            </div>
+          </article>
+
+          <!-- SafetyNet -->
+          <article class="card" data-app="safetynet">
+            <div class="card-top">
+              <span class="app-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3 20 6v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3Z"/>
+                  <path d="m8.5 12 2.2 2.2 4.8-5"/>
+                </svg>
+              </span>
+              <span class="folder-tag">/fund-planner</span>
+            </div>
+
+            <div class="app-kicker">Emergency Fund Planner</div>
+            <h2>SafetyNet</h2>
+            <p class="card-desc">Build a personal financial cushion for unexpected expenses. Know how much to save, how long it will take, and your next milestone.</p>
+
+            <div class="meta-strip">
+              <div class="meta-item">
+                <span>Focus</span>
+                <strong>Savings target</strong>
+              </div>
+              <div class="meta-item">
+                <span>Tracking</span>
+                <strong>Milestones &amp; timeline</strong>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn-primary" href="fund-planner/app.html">
+                Open planner
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn-secondary" href="fund-planner/index.html">Overview</a>
+            </div>
+          </article>
+
+          <!-- Fundwise -->
+          <article class="card" data-app="fundwise">
+            <div class="card-top">
+              <span class="app-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7M16 6h4v4"/>
+                </svg>
+              </span>
+              <span class="folder-tag">/unit-trust-calculator</span>
+            </div>
+
+            <div class="app-kicker">Unit Trust Planner</div>
+            <h2>Fundwise</h2>
+            <p class="card-desc">See how steady unit trust investing could grow over time. Explore your numbers, compare scenarios, and plan ahead with confidence.</p>
+
+            <div class="meta-strip">
+              <div class="meta-item">
+                <span>Focus</span>
+                <strong>Growth projection</strong>
+              </div>
+              <div class="meta-item">
+                <span>Planning</span>
+                <strong>Scenario comparison</strong>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn-primary" href="unit-trust-calculator/app.html">
+                Open calculator
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn-secondary" href="unit-trust-calculator/index.html">Overview</a>
+            </div>
+          </article>
+          <!-- Coming Soon -->
+          <div class="coming-card" role="status" aria-label="More projects coming soon">
+            <div class="coming-ghost" aria-hidden="true">
+              <div class="ghost-slot">
+                <div class="ghost-head">
+                  <span class="ghost-icon"></span>
+                  <span class="ghost-line short"></span>
+                </div>
+                <span class="ghost-line mid"></span>
+                <span class="ghost-line full"></span>
+                <span class="ghost-btn"></span>
+              </div>
+              <div class="ghost-slot">
+                <div class="ghost-head">
+                  <span class="ghost-icon"></span>
+                  <span class="ghost-line short"></span>
+                </div>
+                <span class="ghost-line mid"></span>
+                <span class="ghost-line full"></span>
+                <span class="ghost-btn"></span>
+              </div>
+              <div class="ghost-slot">
+                <div class="ghost-head">
+                  <span class="ghost-icon"></span>
+                  <span class="ghost-line short"></span>
+                </div>
+                <span class="ghost-line mid"></span>
+                <span class="ghost-line full"></span>
+                <span class="ghost-btn"></span>
+              </div>
+            </div>
+
+            <div class="coming-overlay">
+              <span class="coming-badge"><i aria-hidden="true"></i>Coming soon</span>
+              <h3>More projects on the way</h3>
+              <p>New personal finance calculators and planning tools are currently in development.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© Portfolio · Made with ❤️ by Hansaka Mapalagama</span>
+      <div class="footer-right">
+        <span>All calculators run locally in your browser. Projections are illustrative estimates, not financial advice.</span>
+        <div class="social-links" aria-label="Social links">
+          <a class="social-link" href="https://wa.me/94717105999" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.08a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.09.81.82-3.01-.2-.31a8.18 8.18 0 1 1 6.94 3.83Zm4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.54.06a6.73 6.73 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.2 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.17-.07-.1-.23-.16-.48-.29Z"/>
+            </svg>
+          </a>
+          <a class="social-link" href="https://www.facebook.com/hansakamapalagama" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 22v-8.5h2.85l.43-3.32H13.5V8.06c0-.96.27-1.61 1.65-1.61h1.76V3.48A23.7 23.7 0 0 0 14.34 3.35c-2.55 0-4.3 1.56-4.3 4.41v2.42H7.15v3.32h2.89V22h3.46Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafetyNet - Emergency Fund Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SafetyNet home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+        </span>
+        <span>
+          <strong>SafetyNet</strong>
+          <small>EMERGENCY FUND</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-button" id="theme-button" type="button" title="Switch to light theme" aria-label="Switch to light theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <span>Light mode</span>
+        </button>
+        <button class="icon-button" id="reset-button" type="button" title="Reset calculator" aria-label="Reset calculator">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="controls-panel">
+        <div class="heading">
+          <span class="eyebrow">01 / YOUR NUMBERS</span>
+          <h1>Build your safety cushion</h1>
+          <p>Use essential monthly costs, not your full income or lifestyle spending.</p>
+        </div>
+
+        <form id="fund-form">
+          <label class="field">
+            <span>Essential monthly expenses</span>
+            <div class="input-wrap">
+              <span>Rs</span>
+              <input id="monthly-expenses" type="number" min="0" step="100" value="0" inputmode="decimal">
+            </div>
+          </label>
+
+          <fieldset class="coverage-field">
+            <legend>How many months to cover?</legend>
+            <div class="coverage-options">
+              <button type="button" data-months="3">3 months</button>
+              <button type="button" data-months="6" class="active">6 months</button>
+              <button type="button" data-months="12">12 months</button>
+            </div>
+          </fieldset>
+
+          <label class="field">
+            <span>Already saved</span>
+            <div class="input-wrap">
+              <span>Rs</span>
+              <input id="current-savings" type="number" min="0" step="100" value="0" inputmode="decimal">
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Monthly contribution</span>
+            <div class="input-wrap">
+              <span>Rs</span>
+              <input id="monthly-contribution" type="number" min="0" step="100" value="0" inputmode="decimal">
+            </div>
+          </label>
+        </form>
+
+        <div class="action-row">
+          <button class="primary-button" id="save-button" type="button">Save plan</button>
+          <button class="secondary-button" id="load-button" type="button">Load plan</button>
+        </div>
+        <p class="save-status" id="save-status" role="status"></p>
+      </aside>
+
+      <section class="results-panel" aria-live="polite">
+        <div class="result-heading">
+          <div>
+            <span class="eyebrow">02 / YOUR OUTLOOK</span>
+            <h2>Your emergency fund</h2>
+          </div>
+          <span class="status-badge" id="fund-status">Add expenses</span>
+        </div>
+
+        <article class="fund-card">
+          <div class="fund-copy">
+            <span>RECOMMENDED FUND</span>
+            <strong id="target-amount">Rs 0</strong>
+            <p id="target-description">Enter expenses to set your target</p>
+          </div>
+
+          <div class="progress-ring" id="progress-ring">
+            <div>
+              <strong id="progress-percent">0%</strong>
+              <span>funded</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="metric-grid">
+          <article>
+            <span>Current savings</span>
+            <strong id="current-savings-result">Rs 0</strong>
+          </article>
+          <article>
+            <span>Still to save</span>
+            <strong id="fund-gap">Rs 0</strong>
+          </article>
+          <article>
+            <span>At your plan rate</span>
+            <strong id="time-to-goal">Add expenses</strong>
+          </article>
+        </div>
+
+        <article class="timeline-card">
+          <div class="timeline-heading">
+            <div>
+              <span>Saving timeline</span>
+              <small>Projected fund balance</small>
+            </div>
+            <strong id="completion-label">Set expenses</strong>
+          </div>
+          <div class="timeline-track">
+            <span id="timeline-fill"></span>
+            <i id="timeline-marker"></i>
+          </div>
+          <div class="timeline-labels">
+            <span>Today</span>
+            <span id="timeline-end">Set expenses</span>
+          </div>
+        </article>
+
+        <article class="tip-card">
+          <span class="tip-icon" aria-hidden="true">i</span>
+          <div>
+            <strong id="tip-title">Start with your expenses</strong>
+            <p id="tip-copy">Enter your essential monthly expenses to set a fund target.</p>
+          </div>
+        </article>
+      </section>
+    </section>
+    <footer class="site-credit">© SafetyNet · Made with ❤️ by Hansaka Mapalagama</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
