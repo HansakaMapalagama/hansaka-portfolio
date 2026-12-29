@@ -1540,12 +1540,15 @@ body {
 }
 
 .footer-legal-link {
-  color: rgba(255, 255, 255, 0.55); /* matches muted gray */
-  text-decoration: none;
-  font-size: inherit;
-  transition: color 0.2s ease;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.28);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.footer-legal-link:hover {
-  color: #8b5cf6; /* matches your Hansaka. dot & button accent */
+.footer-legal-link:hover,
+.footer-legal-link:focus-visible {
+  color: #ffffff;
+  text-decoration-color: #8b5cf6;
 }
