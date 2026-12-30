@@ -434,8 +434,11 @@ let hasCursorPosition = false;
 let followerAnimationFrame = 0;
 const reduceCursorMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (cursor && follower && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.body.classList.add('custom-cursor-enabled');
+if (cursor && follower) {
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (isFinePointer) {
+    document.body.classList.add('custom-cursor-enabled');
+  }
 
   const animateFollower = () => {
     const deltaX = mouseX - followerX;
@@ -457,9 +460,9 @@ if (cursor && follower && window.matchMedia('(hover: hover) and (pointer: fine)'
     followerAnimationFrame = requestAnimationFrame(animateFollower);
   };
 
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
+  const updateCursorPosition = (clientX, clientY, target) => {
+    mouseX = clientX;
+    mouseY = clientY;
     cursor.style.setProperty('--cx', `${mouseX}px`);
     cursor.style.setProperty('--cy', `${mouseY}px`);
 
@@ -479,15 +482,34 @@ if (cursor && follower && window.matchMedia('(hover: hover) and (pointer: fine)'
       isCursorVisible = true;
     }
 
-    const interactiveTarget = e.target instanceof Element
-      ? e.target.closest('a, button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), .social-card, .btn-universe')
+    const interactiveTarget = target instanceof Element
+      ? target.closest('a, button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), .social-card, .btn-universe')
       : null;
     const isInteractive = Boolean(interactiveTarget);
     follower.classList.toggle('cursor-active', isInteractive);
     cursor.classList.toggle('cursor-dot-active', isInteractive);
+  };
+
+  document.addEventListener('pointermove', (e) => {
+    updateCursorPosition(e.clientX, e.clientY, e.target);
+  }, { passive: true });
+
+  document.addEventListener('pointerdown', (e) => {
+    updateCursorPosition(e.clientX, e.clientY, e.target);
+  }, { passive: true });
+
+  document.addEventListener('touchstart', (e) => {
+    const touch = e.touches[0];
+    if (touch) updateCursorPosition(touch.clientX, touch.clientY, e.target);
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    const touch = e.touches[0];
+    if (touch) updateCursorPosition(touch.clientX, touch.clientY, e.target);
   }, { passive: true });
 
   document.documentElement.addEventListener('mouseleave', () => {
+    if (!isFinePointer) return;
     isCursorVisible = false;
     cursor.classList.remove('cursor-visible', 'cursor-dot-active');
     follower.classList.remove('cursor-visible', 'cursor-active');

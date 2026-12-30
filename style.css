@@ -1328,6 +1328,7 @@ body {
   --cy: 0px;
   width: 8px;
   height: 8px;
+  margin: -4px 0 0 -4px;
   background: var(--accent-color, #c084fc);
   border-radius: 50%;
   position: fixed;
@@ -1336,9 +1337,11 @@ body {
   pointer-events: none;
   z-index: 10000;
   opacity: 0;
-  transform: translate3d(var(--cx), var(--cy), 0) translate(-50%, -50%) translate(-7px, -7px);
-  will-change: transform;
-  transition: width 0.15s ease-out, height 0.15s ease-out, background-color 0.2s, opacity 0.15s ease;
+  translate: var(--cx) var(--cy);
+  scale: 1;
+  transform-origin: center;
+  will-change: translate, scale;
+  transition: scale 0.15s ease-out, background-color 0.2s, opacity 0.15s ease;
 }
 
 /* Custom Cursor Outer Follower Circle */
@@ -1347,6 +1350,7 @@ body {
   --fy: 0px;
   width: 30px;
   height: 30px;
+  margin: -15px 0 0 -15px;
   border: 1.5px solid rgba(192, 132, 252, 0.5);
   border-radius: 50%;
   position: fixed;
@@ -1355,9 +1359,11 @@ body {
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
-  transform: translate3d(var(--fx), var(--fy), 0) translate(-50%, -50%);
-  will-change: transform;
-  transition: width 0.2s ease-out, height 0.2s ease-out, border-color 0.3s, background-color 0.3s, opacity 0.15s ease;
+  translate: var(--fx) var(--fy);
+  scale: 1;
+  transform-origin: center;
+  will-change: translate, scale;
+  transition: scale 0.2s ease-out, border-color 0.3s, background-color 0.3s, opacity 0.15s ease;
 }
 
 .custom-cursor.cursor-visible,
@@ -1367,33 +1373,19 @@ body {
 
 /* Hover Effect Class (JS මගින් එකතු කරයි) */
 .cursor-active {
-  width: 48px;
-  height: 48px;
+  scale: 1.6;
   border-color: rgba(219, 194, 244, 0.8);
   background: rgba(119, 79, 159, 0.1);
 }
 
 .cursor-dot-active {
-  width: 4px;
-  height: 4px;
+  scale: 0.5;
   background: #ffffff;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .custom-cursor,
-  .custom-cursor-follower {
-    display: none;
-  }
 }
 
 @media (max-width: 868px) {
   body {
     overflow-x: clip;
-  }
-
-  .custom-cursor,
-  .custom-cursor-follower {
-    display: none;
   }
 
   .scroll-container {
