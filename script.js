@@ -37,12 +37,17 @@ function setupMobileHeroObserver() {
 }
 
 setupMobileHeroObserver();
-mobileHeroMedia.addEventListener("change", () => {
+const onMobileHeroChange = () => {
   setupMobileHeroObserver();
   if (!mobileHeroMedia.matches) {
     closeMobileNavigation();
   }
-});
+};
+if (typeof mobileHeroMedia.addEventListener === "function") {
+  mobileHeroMedia.addEventListener("change", onMobileHeroChange);
+} else {
+  mobileHeroMedia.addListener(onMobileHeroChange);
+}
 
 function loadOptionalScript(source) {
   return new Promise(resolve => {

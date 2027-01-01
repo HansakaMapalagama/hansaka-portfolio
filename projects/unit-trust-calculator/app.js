@@ -42,7 +42,12 @@ function updateClock() {
 updateClock();
 window.setInterval(updateClock, 1_000);
 
-const savedTheme = localStorage.getItem("investment-planner-theme");
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem("investment-planner-theme");
+} catch {
+  savedTheme = null;
+}
 if (savedTheme === "light" || savedTheme === "dark") {
   document.documentElement.dataset.theme = savedTheme;
 }
@@ -57,7 +62,11 @@ function updateThemeToggle() {
 themeToggle.addEventListener("click", () => {
   const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = nextTheme;
-  localStorage.setItem("investment-planner-theme", nextTheme);
+  try {
+    localStorage.setItem("investment-planner-theme", nextTheme);
+  } catch {
+    actionStatus.textContent = "Theme changed for this session only.";
+  }
   updateThemeToggle();
   calculateProjection();
 });
@@ -671,13 +680,24 @@ document.querySelector("#save-plan").addEventListener("click", () => {
   plan.mode = mode;
   plan.scenario = document.querySelector(".scenario-button.active")?.dataset.scenario || "balanced";
   plan.baseAnnualReturn = baseAnnualReturn;
-  localStorage.setItem("fundwise-plan", JSON.stringify(plan));
-  errorMessage.textContent = "";
-  actionStatus.textContent = "Plan saved locally.";
+  try {
+    localStorage.setItem("fundwise-plan", JSON.stringify(plan));
+    errorMessage.textContent = "";
+    actionStatus.textContent = "Plan saved locally.";
+  } catch {
+    errorMessage.textContent = "";
+    actionStatus.textContent = "Could not save plan in this browser.";
+  }
 });
 
 document.querySelector("#load-plan").addEventListener("click", () => {
-  const saved = localStorage.getItem("fundwise-plan");
+  let saved = null;
+  try {
+    saved = localStorage.getItem("fundwise-plan");
+  } catch {
+    actionStatus.textContent = "Saved plans are unavailable in this browser.";
+    return;
+  }
   if (!saved) {
     actionStatus.textContent = "No saved plan found.";
     return;
